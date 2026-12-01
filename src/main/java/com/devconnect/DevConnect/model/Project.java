@@ -12,11 +12,13 @@ public class Project {
     private String repoURL;
     private String liveURL;
     private Long developerId;
+    private List<Long> members;
     private LocalDateTime createdAt;
 
     public Project() {
         this.createdAt = LocalDateTime.now();
         this.techStack = new ArrayList<>();
+        this.members = new ArrayList<>();
     }
 
     public Project(String title, String description, Long developerId) {
@@ -25,6 +27,7 @@ public class Project {
         this.developerId = developerId;
         this.createdAt = LocalDateTime.now();
         this.techStack = new ArrayList<>();
+        this.members = new ArrayList<>();
     }
 
     public Long getId() {
@@ -95,6 +98,14 @@ public class Project {
 
     public void setDeveloperId(Long developerId) {
         this.developerId = developerId;
+    }
+
+    public List<Long> getMembers() {
+        return members;
+    }
+
+    public void setMembers(List<Long> members) {
+        this.members = members;
     }
 
     public LocalDateTime getCreatedAt() {
